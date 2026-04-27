@@ -8,4 +8,7 @@ class EmploymentConfig(AppConfig):
     verbose_name = _('就业成果管理')
 
     def ready(self):
-        pass
+        try:
+            import employment.services
+        except ImportError:
+            pass

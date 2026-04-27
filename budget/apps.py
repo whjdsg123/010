@@ -8,4 +8,7 @@ class BudgetConfig(AppConfig):
     verbose_name = _('实习补贴预算管控')
 
     def ready(self):
-        pass
+        try:
+            import budget.services
+        except ImportError:
+            pass

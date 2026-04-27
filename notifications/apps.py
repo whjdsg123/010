@@ -8,4 +8,7 @@ class NotificationsConfig(AppConfig):
     verbose_name = _('消息通知管理')
 
     def ready(self):
-        pass
+        try:
+            import notifications.services
+        except ImportError:
+            pass

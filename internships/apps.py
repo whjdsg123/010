@@ -8,4 +8,12 @@ class InternshipsConfig(AppConfig):
     verbose_name = _('实习管理')
 
     def ready(self):
-        pass
+        try:
+            from internship_management import signals
+        except ImportError:
+            pass
+        
+        try:
+            import internships.services
+        except ImportError:
+            pass
